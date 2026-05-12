@@ -1,0 +1,84 @@
+<div class="auth-page">
+  <div class="background-elements">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="auth-container animate-slide-up">
+    <!-- Left Side: Visuals -->
+    <div class="auth-visuals" style="background: linear-gradient(135deg, rgba(122, 158, 126, 0.9), rgba(139, 111, 90, 0.8));">
+      <div class="visual-content">
+        <svg class="visual-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        <h2>Begin Your Journey</h2>
+        <p>Create a space for your thoughts. Join MoodSense AI and start discovering the emotional patterns in your life.</p>
+      </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="auth-form-section">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Join us to start analyzing your feelings.</p>
+        </div>
+
+        <div *ngIf="success" class="alert alert-success animate-fade-in" style="background: rgba(46, 204, 113, 0.1); color: var(--success); border: 1px solid rgba(46, 204, 113, 0.2);">
+          Account created successfully! Redirecting to login...
+        </div>
+
+        <form *ngIf="!success" [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <div *ngIf="error" class="alert alert-error">
+            {{ error }}
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <div class="input-container">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="fullName" formControlName="fullName" placeholder="Enter your full name" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-container">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input type="email" id="email" formControlName="email" placeholder="Enter your email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-container">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="password" formControlName="password" placeholder="Create a password" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-container">
+              <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="Confirm your password" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary w-100" style="margin-top: 16px;" [disabled]="registerForm.invalid || isLoading">
+            <span *ngIf="!isLoading">Create Account</span>
+            <span *ngIf="isLoading" class="loader"></span>
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
